@@ -52,6 +52,7 @@ export default function StatisticsPage() {
       <section className="section">
         <div className="container">
           <div
+            className="stat-summary-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(4,1fr)",
@@ -89,6 +90,7 @@ export default function StatisticsPage() {
             ))}
           </div>
           <div
+            className="stat-chart-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1.5fr",
@@ -96,7 +98,7 @@ export default function StatisticsPage() {
               marginTop: 16,
             }}
           >
-            <div className="card" style={{ padding: 20, height: 360 }}>
+            <div className="card stat-chart" style={{ padding: 20, height: 360 }}>
               <span className="eyebrow">Match record</span>
               <ResponsiveContainer width="100%" height="90%">
                 <PieChart>
@@ -115,7 +117,7 @@ export default function StatisticsPage() {
                 </PieChart>
               </ResponsiveContainer>
             </div>
-            <div className="card" style={{ padding: 20, height: 360 }}>
+            <div className="card stat-chart" style={{ padding: 20, height: 360 }}>
               <span className="eyebrow">Runs over time</span>
               <ResponsiveContainer width="100%" height="90%">
                 <LineChart data={runs}>
@@ -133,7 +135,7 @@ export default function StatisticsPage() {
             </div>
           </div>
           <div
-            className="card"
+            className="card stat-chart stat-scorers-chart"
             style={{ padding: 20, height: 390, marginTop: 16 }}
           >
             <span className="eyebrow">Top run scorers</span>

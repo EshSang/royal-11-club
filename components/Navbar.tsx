@@ -153,6 +153,8 @@ export default function Navbar() {
             left: 0,
             right: 0,
             padding: "18px 24px 24px",
+            maxHeight: "calc(100vh - 82px)",
+            overflowY: "auto",
             background: "rgba(16,11,20,.98)",
             borderBottom: "1px solid rgba(212,175,55,.18)",
             display: "grid",

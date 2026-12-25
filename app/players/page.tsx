@@ -113,28 +113,15 @@ export default function PlayersPage() {
                     className="player-card-image"
                     style={{ height: 300, position: "relative" }}
                   >
-                    {/* <Image
+                    <Image
                       src={p.image}
                       alt={p.name}
                       fill
-                      sizes="(max-width:520px) 50vw, (max-width:1100px) 50vw, 25vw"
+                      sizes="(max-width: 760px) calc(100vw - 32px), 25vw"
                       style={{
                         objectFit: "contain",
-                        transform: "scale(0.9)",
-                        background: "transparent",
-                        overflow: "hidden",
-                      }} */}
-
-          
-                        <Image
-                          src={p.image}
-                          alt={p.name}
-                          fill
-                          priority
-                          sizes="(max-width: 520px) 50vw, 25vw"
-                          className="object-contain"
-                
-                      
+                        objectPosition: "center top",
+                      }}
                     />
                     <b
                       style={{

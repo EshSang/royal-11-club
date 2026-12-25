@@ -78,7 +78,7 @@ function Countdown() {
     mins = Math.floor((d % 3600000) / 60000),
     secs = Math.floor((d % 60000) / 1000);
   return (
-    <div style={{ display: "flex", gap: 8 }}>
+    <div className="countdown-grid" style={{ display: "flex", gap: 8 }}>
       {[
         [days, "DAYS"],
         [hrs, "HRS"],
@@ -87,6 +87,7 @@ function Countdown() {
       ].map(([v, l]) => (
         <div
           key={String(l)}
+          className="countdown-tile"
           style={{
             width: 64,
             height: 64,
@@ -116,9 +117,10 @@ export default function Home() {
   return (
     <main>
       <section
+        className="home-hero"
         style={{
-          minHeight: "760px",
-          height: "100vh",
+          minHeight: "min(760px, 100svh)",
+          height: "100svh",
           maxHeight: "900px",
           position: "relative",
           display: "flex",
@@ -144,14 +146,16 @@ export default function Home() {
             Royal Eleven Cricket Club
           </div>
           <h1
+            className="home-hero-title"
             style={{
               fontFamily: "Georgia",
-              fontSize: "clamp(3.7rem,8vw,7.8rem)",
+              fontSize: "clamp(2.2rem,8vw,7.8rem)",
               lineHeight: 0.88,
               maxWidth: 900,
               letterSpacing: "-.055em",
               margin: "0 0 28px",
               textTransform: "uppercase",
+              textWrap: "balance",
             }}
           >
             We play with pride.
@@ -201,7 +205,7 @@ export default function Home() {
         }}
       >
         <div
-          className="container"
+          className="container home-stats-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(5,1fr)",
@@ -219,7 +223,7 @@ export default function Home() {
 
       <section className="section">
         <div
-          className="container"
+          className="container home-upcoming-layout"
           style={{
             display: "grid",
             gridTemplateColumns: ".72fr 1.28fr",
@@ -240,7 +244,7 @@ export default function Home() {
             </p>
           </div>
           <div
-            className="glass"
+            className="glass home-match-card"
             style={{
               padding: "32px",
               display: "grid",
@@ -251,6 +255,7 @@ export default function Home() {
           >
             <div>
               <div
+                className="home-match-details"
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
@@ -347,6 +352,7 @@ export default function Home() {
       <section className="section grid-lines" style={{ background: "#160e1a" }}>
         <div className="container">
           <div
+            className="home-featured-header"
             style={{
               display: "flex",
               justifyContent: "space-between",
@@ -390,8 +396,12 @@ export default function Home() {
                     src={p.image}
                     alt={p.name}
                     fill
-                    sizes="(max-width:900px) 50vw,25vw"
-                    style={{ objectFit: "cover", filter: "saturate(.75)" }}
+                    sizes="(max-width:760px) calc(100vw - 32px), (max-width:1100px) 50vw, 25vw"
+                    style={{
+                      objectFit: "contain",
+                      objectPosition: "center top",
+                      filter: "saturate(.75)",
+                    }}
                   />
                   <div
                     style={{
@@ -443,7 +453,7 @@ export default function Home() {
 
       <section className="section">
         <div
-          className="container"
+          className="container home-results-layout"
           style={{
             display: "grid",
             gridTemplateColumns: "1.25fr .75fr",
@@ -458,7 +468,7 @@ export default function Home() {
             {matches.slice(1).map((m) => (
               <div
                 key={m.id}
-                className="card"
+                className="card home-result-card"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "1fr auto",
@@ -478,7 +488,7 @@ export default function Home() {
                     <b style={{ color: "#fff" }}>{m.pom}</b>
                   </div>
                 </div>
-                <div style={{ textAlign: "right" }}>
+                <div className="home-result-score" style={{ textAlign: "right" }}>
                   <b style={{ color: "#70c98c" }}>{m.result}</b>
                   <div
                     style={{
@@ -543,6 +553,7 @@ export default function Home() {
             Gallery <span className="gold-text">moments</span>
           </h2>
           <div
+            className="home-gallery-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "1.4fr 1fr 1fr",

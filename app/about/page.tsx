@@ -19,7 +19,7 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div
-          className="container"
+          className="container about-layout"
           style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 70 }}
         >
           <div>
@@ -30,7 +30,7 @@ export default function AboutPage() {
               <span className="gold-text">character.</span>
             </h2>
             <p className="section-copy">
-              Royal 11 CC is presented here as a modern, community-focused
+              Royal 11 is presented here as a modern, community-focused
               cricket identity. This website provides a polished foundation for
               the club&apos;s story, team, fixtures and performance records.
             </p>
