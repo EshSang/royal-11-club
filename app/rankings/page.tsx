@@ -20,6 +20,7 @@ export default function RankingsPage() {
       <section className="section">
         <div className="container">
           <div
+            className="rankings-header"
             style={{
               display: "flex",
               justifyContent: "space-between",
@@ -29,13 +30,13 @@ export default function RankingsPage() {
           >
             <h2
               className="section-title"
-              style={{ fontSize: "clamp(2rem,4vw,3.4rem)" }}
+              style={{ fontSize: "clamp(1.7rem,4vw,3.4rem)" }}
             >
               Player leader board
             </h2>
             <span className="tag">Overall</span>
           </div>
-          <div style={{ overflowX: "auto" }}>
+          <div className="rankings-table-wrap" style={{ overflowX: "auto" }}>
             <table
               style={{
                 width: "100%",

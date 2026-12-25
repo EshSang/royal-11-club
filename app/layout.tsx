@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Royal 11 | Royal Eleven Cricket Club",
+  title: "Royal 11 | Cricket Club",
   description: "Official website of Royal 11 Cricket Club", 
 };
 

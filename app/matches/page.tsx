@@ -62,7 +62,7 @@ export default function MatchesPage() {
             shown.map((m) => (
               <article
                 key={m.id}
-                className="card"
+                className="card match-card"
                 style={{
                   padding: "26px",
                   display: "grid",
@@ -72,15 +72,16 @@ export default function MatchesPage() {
                   marginBottom: 14,
                 }}
               >
-                <div>
+                <div className="match-card-meta">
                   <span className="tag">{m.format}</span>
                   <div
+                    className="match-card-date"
                     style={{ fontSize: 11, color: "#aaa2ae", marginTop: 12 }}
                   >
                     {m.number} • {m.date}
                   </div>
                 </div>
-                <div style={{ textAlign: "center" }}>
+                <div className="match-card-opponent" style={{ textAlign: "center" }}>
                   <b style={{ fontFamily: "Georgia", fontSize: 20 }}>
                     ROYAL 11 <span style={{ color: "#777" }}>vs</span>{" "}
                     {m.opponent}
@@ -89,7 +90,7 @@ export default function MatchesPage() {
                     {m.venue} • {m.time}
                   </div>
                 </div>
-                <div style={{ textAlign: "right" }}>
+                <div className="match-card-result" style={{ textAlign: "right" }}>
                   <span
                     style={{
                       color: m.status === "Won" ? "#70c98c" : "#d4af37",

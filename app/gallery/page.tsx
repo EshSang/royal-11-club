@@ -97,6 +97,7 @@ export default function GalleryPage() {
       </section>
       {selected && (
         <div
+          className="gallery-lightbox"
           onClick={() => setSelected(null)}
           style={{
             position: "fixed",
@@ -122,10 +123,11 @@ export default function GalleryPage() {
             <X />
           </button>
           <div
+            className="gallery-lightbox-content"
             style={{
               position: "relative",
-              width: "min(1000px,90vw)",
-              height: "80vh",
+              width: "min(1000px, 100%)",
+              height: "min(80vh, 800px)",
             }}
           >
             <Image
