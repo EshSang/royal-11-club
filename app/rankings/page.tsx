@@ -59,9 +59,9 @@ export default function RankingsPage() {
                     "Matches",
                     "Runs",
                     "Wickets",
-                    "Average",
-                    "Strike rate",
-                    "Points",
+                    // "Average",
+                    // "Strike rate",
+                    // "Points",
                   ].map((h) => (
                     <th
                       key={h}
@@ -124,7 +124,7 @@ export default function RankingsPage() {
                     <td style={{ padding: 16, textAlign: "right" }}>
                       {p.wickets}
                     </td>
-                    <td style={{ padding: 16, textAlign: "right" }}>
+                    {/* <td style={{ padding: 16, textAlign: "right" }}>
                       {p.average}
                     </td>
                     <td style={{ padding: 16, textAlign: "right" }}>
@@ -138,7 +138,7 @@ export default function RankingsPage() {
                       }}
                     >
                       {920 - i * 74}
-                    </td>
+                    </td> */}
                   </tr>
                 ))}
               </tbody>

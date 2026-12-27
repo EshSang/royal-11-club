@@ -11,7 +11,7 @@ const links = [
   ["Players", "/players"],
   ["Matches", "/matches"],
   ["Rankings", "/rankings"],
-  ["Statistics", "/statistics"],
+  // ["Statistics", "/statistics"],
   ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ];

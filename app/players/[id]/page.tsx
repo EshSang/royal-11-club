@@ -49,7 +49,8 @@ export default async function PlayerProfile({
               </div>
               <div>
                 <dt>NIC</dt>
-                <dd>{player.nic ? "••••••••" : "Not provided"}</dd>
+                {/* <dd>{player.nic ? "••••••••" : "Not provided"}</dd> */}
+                <dd>{player.nic || "Not provided"}</dd>
               </div>
               <div className="player-home-town">
                 <dt>Home Town</dt>
