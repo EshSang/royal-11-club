@@ -156,7 +156,8 @@ export default function PlayersPage() {
                       </div>
                       <div>
                         <span>NIC</span>
-                        <b>{p.nic ? "••••••••" : "Not provided"}</b>
+                        {/* <b>{p.nic ? "••••••••" : "Not provided"}</b> */}
+                        <b>{p.nic || "Not provided"}</b>
                       </div>
                       <div className="player-home-town">
                         <span>Home Town</span>

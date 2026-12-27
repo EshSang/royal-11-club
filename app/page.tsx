@@ -150,11 +150,11 @@ export default function Home() {
             style={{
               fontFamily: "Georgia",
               fontSize: "clamp(2.2rem,8vw,7.8rem)",
-              lineHeight: 0.88,
-              maxWidth: 900,
+              lineHeight: 1.10,
+              maxWidth: 800,
               letterSpacing: "-.055em",
               margin: "0 0 28px",
-              textTransform: "uppercase",
+              // textTransform: "uppercase",
               textWrap: "balance",
             }}
           >

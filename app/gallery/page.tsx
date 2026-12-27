@@ -2,6 +2,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
+
+
 const photos = [
   ["1531415074968-036ba1b575da", "Matches"],
   ["1540747913346-19e32dc3e97e", "Matches"],
@@ -12,6 +14,8 @@ const photos = [
   ["1629280977051-f3dfcfdc69b5", "Players"],
   ["1593766827228-8737b4534aa6", "Training"],
 ];
+
+
 export default function GalleryPage() {
   const [cat, setCat] = useState("All");
   const [selected, setSelected] = useState<string | null>(null);
