@@ -203,6 +203,201 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+.previous-match-list {
+  display: grid;
+  gap: 16px;
+}
+.previous-match-count {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.previous-match-card {
+  padding: clamp(18px, 3vw, 28px);
+}
+.previous-match-header,
+.previous-match-result,
+.previous-match-innings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.previous-match-tournament {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.previous-match-date,
+.previous-match-club,
+.previous-match-title {
+  color: var(--muted);
+  font-size: 12px;
+}
+.previous-match-date {
+  margin: 12px 0 0;
+}
+.previous-match-club,
+.previous-match-title {
+  margin: 8px 0 0;
+}
+.previous-match-outcome {
+  flex: none;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.previous-match-outcome-won {
+  border-color: rgba(112, 201, 140, 0.3);
+  color: #70c98c;
+}
+.previous-match-outcome-lost {
+  border-color: rgba(225, 112, 112, 0.35);
+  color: #f08a8a;
+}
+.previous-match-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+.previous-match-team {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.13);
+  border-radius: var(--radius-sm);
+  background: rgba(16, 11, 20, 0.46);
+}
+.previous-match-team-name {
+  overflow-wrap: anywhere;
+  color: var(--light-gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+.previous-match-score {
+  margin-top: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+.previous-match-overs {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.previous-match-result {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  color: #70c98c;
+  font-size: 13px;
+}
+.previous-match-result span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.previous-match-result-lost strong {
+  color: #f08a8a;
+}
+.previous-match-result-abandoned strong {
+  color: var(--gold);
+}
+.previous-match-details {
+  margin-top: 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+}
+.previous-match-details > summary {
+  padding-top: 17px;
+  color: var(--light-gold);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.previous-match-detail-content {
+  display: grid;
+  gap: 26px;
+  padding-top: 22px;
+}
+.previous-match-detail-content h3 {
+  margin: 0 0 14px;
+  color: var(--light-gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+.previous-match-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 0;
+}
+.previous-match-info-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.09);
+  font-size: 12px;
+}
+.previous-match-info-row dt {
+  color: var(--muted);
+}
+.previous-match-info-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.previous-match-innings {
+  display: grid;
+  gap: 14px;
+}
+.previous-match-innings-card {
+  padding: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.13);
+  border-radius: var(--radius-sm);
+  background: rgba(16, 11, 20, 0.35);
+}
+.previous-match-innings-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  color: var(--light-gold);
+  font-size: 13px;
+}
+.previous-match-innings-heading span {
+  flex: none;
+}
+.previous-match-performances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 10px;
+}
+.previous-match-performances h4 {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.previous-match-performance {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.previous-match-performance span {
+  overflow-wrap: anywhere;
+}
+.previous-match-performance strong {
+  flex: none;
+  color: var(--light-gold);
+}
 input,
 select,
 textarea {
@@ -345,6 +540,14 @@ main {
   .match-card-opponent,
   .match-card-result {
     text-align: left !important;
+  }
+  .previous-match-scoreboard,
+  .previous-match-info,
+  .previous-match-performances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .previous-match-header {
+    align-items: flex-start;
   }
   .rankings-header {
     flex-wrap: wrap;

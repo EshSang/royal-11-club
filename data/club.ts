@@ -371,7 +371,7 @@ export const matches = [
   },
   {
     id: "royal-vs-united",
-    number: "Match 22",
+    number: "Match 21",
     opponent: "Phoenix United",
     date: "14 Dec 2026",
     time: "5:30 PM",
