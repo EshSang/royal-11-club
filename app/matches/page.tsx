@@ -1,11 +1,15 @@
 "use client";
 import { useState } from "react";
-import { matches } from "@/data/club";
 import { previousMatches } from "@/data/previousMatches";
+import {
+  formatMatchDate,
+  formatMatchTime,
+  upcomingMatches,
+} from "@/data/upcomingMatches";
 
 export default function MatchesPage() {
   const [tab, setTab] = useState("Upcoming");
-  const upcoming = matches.filter((match) => match.status === "Upcoming");
+  const upcoming = upcomingMatches;
   return (
     <main>
       <section
@@ -208,7 +212,7 @@ export default function MatchesPage() {
                     className="match-card-date"
                     style={{ fontSize: 11, color: "#aaa2ae", marginTop: 12 }}
                   >
-                    {match.number} • {match.date}
+                    {match.number} • {formatMatchDate(match.dateTime)}
                   </div>
                 </div>
                 <div className="match-card-opponent" style={{ textAlign: "center" }}>
@@ -217,7 +221,7 @@ export default function MatchesPage() {
                     {match.opponent}
                   </b>
                   <div style={{ fontSize: 12, color: "#aaa2ae", marginTop: 8 }}>
-                    {match.venue} • {match.time}
+                    {match.venue} • {formatMatchTime(match.dateTime)}
                   </div>
                 </div>
                 <div className="match-card-result" style={{ textAlign: "right" }}>

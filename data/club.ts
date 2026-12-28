@@ -346,17 +346,6 @@ export const players: Player[] = [
 // Matches
 export const matches = [
   {
-    id: "royal-vs-warriors",
-    number: "Match 24",
-    opponent: "Capital Warriors",
-    date: "30 Dec 2026",
-    time: "6:30 PM",
-    venue: "Royal Cricket Ground",
-    format: "T20",
-    status: "Upcoming",
-    scores: ["—", "—"],
-  },
-  {
     id: "royal-vs-strikers",
     number: "Match 23",
     opponent: "Metro Strikers",
