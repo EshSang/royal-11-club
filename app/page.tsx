@@ -7,12 +7,31 @@ import {
   ArrowRight,
   CalendarDays,
   MapPin,
-  Trophy,
   Users,
   Activity,
   Target,
 } from "lucide-react";
 import { players, matches } from "@/data/club";
+import { previousMatches } from "@/data/previousMatches";
+import {
+  formatMatchDate,
+  formatMatchTime,
+  upcomingMatches,
+} from "@/data/upcomingMatches";
+import { galleryPhotos } from "@/data/gallery";
+
+const playedMatchCount =
+  previousMatches.length + matches.length;
+const matchesWonCount =
+  previousMatches.filter((match) => match.outcome === "Won").length +
+  matches.filter((match) => match.status === "Won").length;
+const matchesLostCount =
+  previousMatches.filter((match) => match.outcome === "Lost").length +
+  matches.filter((match) => match.status === "Lost").length;
+const matchesDrawnCount =
+  previousMatches.filter((match) => match.outcome === "Draw").length +
+  matches.filter((match) => match.status === "Draw").length;
+const nextUpcomingMatch = upcomingMatches[0];
 
 function Counter({
   value,
@@ -63,8 +82,8 @@ function Counter({
     </div>
   );
 }
-function Countdown() {
-  const [target] = useState(() => new Date("2026-12-30T18:30:00").getTime());
+function Countdown({ targetDate }: { targetDate: string }) {
+  const target = new Date(targetDate).getTime();
   const [now, setNow] = useState(0);
   useEffect(() => {
     const update = () => setNow(Date.now());
@@ -208,16 +227,16 @@ export default function Home() {
           className="container home-stats-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(5,1fr)",
+            gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
             padding: "42px 0",
             textAlign: "center",
           }}
         >
-          <Counter value={24} label="Total Players" />
-          <Counter value={86} label="Matches Played" />
-          <Counter value={58} label="Matches Won" />
-          <Counter value={67} label="Win %" suffix="%" />
-          <Counter value={12} label="Tournaments" />
+          <Counter value={players.length} label="Total Players" />
+          <Counter value={playedMatchCount} label="Matches Played" />
+          <Counter value={matchesWonCount} label="Matches Won" />
+          <Counter value={matchesLostCount} label="Matches Lost" />
+          <Counter value={matchesDrawnCount} label="Matches Drawn" />
         </div>
       </section>
 
@@ -243,109 +262,120 @@ export default function Home() {
               victory.
             </p>
           </div>
-          <div
-            className="glass home-match-card"
-            style={{
-              padding: "32px",
-              display: "grid",
-              gridTemplateColumns: "1fr auto",
-              gap: 24,
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <div
-                className="home-match-details"
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 20,
-                }}
-              >
-                <span className="tag">T20 • Match 24</span>
-                <span style={{ fontSize: 11, color: "#70c98c" }}>
-                  ● CONFIRMED
-                </span>
-              </div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 60px 1fr",
-                  alignItems: "center",
-                  textAlign: "center",
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      width: 74,
-                      height: 74,
-                      border: "1px solid #d4af37",
-                      borderRadius: "50%",
-                      display: "grid",
-                      placeItems: "center",
-                      margin: "auto",
-                      background: "#301238",
-                      fontFamily: "Georgia",
-                      fontWeight: 900,
-                    }}
-                  >
-                    R11
-                  </div>
-                  <b style={{ display: "block", marginTop: 10 }}>ROYAL 11</b>
+          {nextUpcomingMatch ? (
+            <div
+              className="glass home-match-card"
+              style={{
+                padding: "32px",
+                display: "grid",
+                gridTemplateColumns: "1fr auto",
+                gap: 24,
+                alignItems: "center",
+              }}
+            >
+              <div>
+                <div
+                  className="home-match-details"
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: 20,
+                  }}
+                >
+                  <span className="tag">
+                    {nextUpcomingMatch.format} • {nextUpcomingMatch.number}
+                  </span>
+                  <span style={{ fontSize: 11, color: "#70c98c" }}>
+                    ● CONFIRMED
+                  </span>
                 </div>
                 <div
                   style={{
-                    color: "#d4af37",
-                    fontFamily: "Georgia",
-                    fontSize: 20,
+                    display: "grid",
+                    gridTemplateColumns: "1fr 60px 1fr",
+                    alignItems: "center",
+                    textAlign: "center",
                   }}
                 >
-                  VS
-                </div>
-                <div>
+                  <div>
+                    <div
+                      style={{
+                        width: 74,
+                        height: 74,
+                        border: "1px solid #d4af37",
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                        margin: "auto",
+                        background: "#301238",
+                        fontFamily: "Georgia",
+                        fontWeight: 900,
+                      }}
+                    >
+                      R11
+                    </div>
+                    <b style={{ display: "block", marginTop: 10 }}>ROYAL 11</b>
+                  </div>
                   <div
                     style={{
-                      width: 74,
-                      height: 74,
-                      border: "1px solid #777",
-                      borderRadius: "50%",
-                      display: "grid",
-                      placeItems: "center",
-                      margin: "auto",
-                      background: "#201a23",
+                      color: "#d4af37",
                       fontFamily: "Georgia",
-                      fontWeight: 900,
+                      fontSize: 20,
                     }}
                   >
-                    CW
+                    VS
                   </div>
-                  <b style={{ display: "block", marginTop: 10 }}>WARRIORS</b>
+                  <div>
+                    <div
+                      style={{
+                        width: 74,
+                        height: 74,
+                        border: "1px solid #777",
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                        margin: "auto",
+                        background: "#201a23",
+                        fontFamily: "Georgia",
+                        fontWeight: 900,
+                      }}
+                    >
+                      {nextUpcomingMatch.opponentShortName}
+                    </div>
+                    <b style={{ display: "block", marginTop: 10 }}>
+                      {nextUpcomingMatch.opponent}
+                    </b>
+                  </div>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 18,
+                    justifyContent: "center",
+                    marginTop: 22,
+                    color: "#aaa2ae",
+                    fontSize: 12,
+                  }}
+                >
+                  <span style={{ display: "flex", gap: 6 }}>
+                    <CalendarDays size={15} />
+                    {formatMatchDate(nextUpcomingMatch.dateTime)} •{" "}
+                    {formatMatchTime(nextUpcomingMatch.dateTime)}
+                  </span>
+                  <span style={{ display: "flex", gap: 6 }}>
+                    <MapPin size={15} />
+                    {nextUpcomingMatch.venue}
+                  </span>
                 </div>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  gap: 18,
-                  justifyContent: "center",
-                  marginTop: 22,
-                  color: "#aaa2ae",
-                  fontSize: 12,
-                }}
-              >
-                <span style={{ display: "flex", gap: 6 }}>
-                  <CalendarDays size={15} />
-                  30 Dec 2026
-                </span>
-                <span style={{ display: "flex", gap: 6 }}>
-                  <MapPin size={15} />
-                  Royal Ground
-                </span>
-              </div>
+              <Countdown targetDate={nextUpcomingMatch.dateTime} />
             </div>
-            <Countdown />
-          </div>
+          ) : (
+            <div className="glass home-match-card" style={{ padding: "32px" }}>
+              No upcoming matches scheduled.
+            </div>
+          )}
         </div>
       </section>
 
@@ -451,107 +481,116 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div
-          className="container home-results-layout"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.25fr .75fr",
-            gap: 24,
-          }}
-        >
-          <div>
-            <span className="eyebrow">Latest from the pitch</span>
-            <h2 className="section-title">
-              Recent <span className="gold-text">results</span>
-            </h2>
-            {matches.slice(1).map((m) => (
-              <div
-                key={m.id}
-                className="card home-result-card"
+      <section className="section grid-lines" style={{ background: "#160e1a" }}>
+        <div className="container">
+          <div
+            className="home-featured-header"
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "end",
+              gap: 24,
+              marginBottom: 24,
+            }}
+          >
+            <div>
+              <span className="eyebrow">Beyond the boundary</span>
+              <h2 className="section-title">
+                More than <span className="gold-text">the game.</span>
+              </h2>
+            </div>
+            <Link href="/about" className="btn btn-outline">
+              Discover our story
+            </Link>
+          </div>
+          <p className="section-copy" style={{ margin: "0 0 30px" }}>
+            We develop players, inspire supporters and compete with pride —
+            guided by respect, commitment and unity.
+          </p>
+          <div
+            className="featured-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: 16,
+            }}
+          >
+            {[
+              {
+                icon: Users,
+                title: "Develop players",
+                description:
+                  "Creating opportunity for players to grow through discipline and ambition.",
+              },
+              {
+                icon: Activity,
+                title: "Inspire supporters",
+                description:
+                  "Building a respected cricket culture that brings our community together.",
+              },
+              {
+                icon: Target,
+                title: "Compete with pride",
+                description:
+                  "Taking respect, commitment and unity into every format we play.",
+              },
+            ].map(({ icon: Icon, title, description }) => (
+              <article
+                key={title}
+                className="card home-pillar-card"
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr auto",
-                  alignItems: "center",
-                  padding: "24px",
-                  marginBottom: 12,
+                  minHeight: 220,
+                  padding: 24,
                 }}
               >
-                <div>
-                  <div style={{ fontSize: 11, color: "#d4af37" }}>{m.date}</div>
-                  <h3 style={{ fontFamily: "Georgia", margin: "8px 0" }}>
-                    ROYAL 11 <span style={{ color: "#777" }}>vs</span>{" "}
-                    {m.opponent}
-                  </h3>
-                  <div style={{ fontSize: 12, color: "#aaa2ae" }}>
-                    Player of the Match:{" "}
-                    <b style={{ color: "#fff" }}>{m.pom}</b>
-                  </div>
-                </div>
-                <div className="home-result-score" style={{ textAlign: "right" }}>
-                  <b style={{ color: "#70c98c" }}>{m.result}</b>
-                  <div
-                    style={{
-                      fontSize: 20,
-                      marginTop: 8,
-                      fontFamily: "Georgia",
-                    }}
-                  >
-                    {m.scores[0]} <span style={{ color: "#777" }}>/</span>{" "}
-                    {m.scores[1]}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div>
-            <span className="eyebrow">Season highlights</span>
-            <h2 className="section-title">
-              By the <span className="gold-text">numbers</span>
-            </h2>
-            {[
-              [Trophy, "1248", "Highest runs", "A. Shah"],
-              [Activity, "52", "Most wickets", "R. Khan"],
-              [Target, "98*", "Highest score", "A. Shah"],
-              [Users, "6/18", "Best bowling", "R. Khan"],
-            ].map(([Icon, value, label, name]) => {
-              const I = Icon as typeof Trophy;
-              return (
-                <div
-                  key={String(label)}
-                  className="card"
+                <Icon size={24} color="#d4af37" strokeWidth={1.7} />
+                <h3
                   style={{
-                    padding: "18px",
-                    marginBottom: 12,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 16,
+                    margin: "24px 0 10px",
+                    fontFamily: "Georgia",
+                    fontSize: 22,
                   }}
                 >
-                  <I size={24} color="#d4af37" />
-                  <div>
-                    <b style={{ fontFamily: "Georgia", fontSize: 20 }}>
-                      {String(value)}
-                    </b>
-                    <div
-                      style={{ fontSize: 11, color: "#aaa2ae", marginTop: 3 }}
-                    >
-                      {String(label)} • {String(name)}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                  {title}
+                </h3>
+                <p
+                  style={{
+                    margin: 0,
+                    color: "#aaa2ae",
+                    fontSize: 13,
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section" style={{ background: "#160e1a" }}>
         <div className="container">
-          <span className="eyebrow">Royal 11 in frame</span>
-          <h2 className="section-title">
-            Gallery <span className="gold-text">moments</span>
-          </h2>
+          <div
+            className="home-featured-header"
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "end",
+              gap: 24,
+              marginBottom: 28,
+            }}
+          >
+            <div>
+              <span className="eyebrow">Royal 11 in frame</span>
+              <h2 className="section-title" style={{ marginBottom: 0 }}>
+                Gallery <span className="gold-text">moments</span>
+              </h2>
+            </div>
+            <Link href="/gallery" className="btn btn-outline">
+              Explore gallery <ArrowRight size={16} />
+            </Link>
+          </div>
           <div
             className="home-gallery-grid"
             style={{
@@ -561,37 +600,29 @@ export default function Home() {
               gap: 10,
             }}
           >
-            {[
-              ["1531415074968-036ba1b575da", "900"],
-              ["1540747913346-19e32dc3e97e", "600"],
-              ["1624526267942-ab0ff8a3e972", "600"],
-              ["1594470117722-de4b9a02ebba", "600"],
-              ["1562077772-3bd90403f433", "600"],
-            ].map(([photo, width], i) => (
-              <div
-                key={photo}
+            {galleryPhotos.slice(0, 5).map((photo, i) => (
+              <Link
+                key={photo.src}
+                href="/gallery"
+                className="home-gallery-card"
+                aria-label={`View ${photo.title} in the gallery`}
                 style={{
-                  position: "relative",
-                  gridColumn: i === 0 ? "1" : i === 3 ? "2" : undefined,
-                  gridRow:
-                    i === 0
-                      ? "1 / span 2"
-                      : i === 4
-                        ? "2"
-                        : i === 3
-                          ? "1"
-                          : undefined,
-                  overflow: "hidden",
+                  gridColumn: i === 0 ? "1" : undefined,
+                  gridRow: i === 0 ? "1 / span 2" : undefined,
                 }}
               >
                 <Image
-                  src={`https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=${width}&q=85`}
-                  alt="Royal 11 cricket moment"
+                  src={photo.src}
+                  alt={photo.title}
                   fill
-                  sizes="33vw"
-                  style={{ objectFit: "cover" }}
+                  sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 40vw"
+                  className="home-gallery-image"
                 />
-              </div>
+                <span className="home-gallery-caption">
+                  <span className="home-gallery-category">{photo.category}</span>
+                  <span className="home-gallery-title">{photo.title}</span>
+                </span>
+              </Link>
             ))}
           </div>
         </div>

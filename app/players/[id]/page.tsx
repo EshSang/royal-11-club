@@ -79,9 +79,9 @@ export default async function PlayerProfile({
                 ["Wickets", player.wickets],
                 ["Average", player.average],
                 ["Strike Rate", player.strikeRate],
-                ["Sixes", 42],
-                ["Fours", 118],
-                ["Best", "98*"],
+                ["Sixes", 0],
+                ["Fours", 0],
+                ["Best", 0],
               ].map(([label, value]) => (
                 <div key={String(label)} className="card player-stat">
                   <b>{value}</b>

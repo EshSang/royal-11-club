@@ -26,60 +26,12 @@ export interface PreviousMatch {
   scorer?: string;
   matchId?: string;
   result: string;
-  outcome: "Won" | "Lost" | "Abandoned";
+  outcome: "Won" | "Lost" | "Draw" | "Abandoned";
   playerOfTheMatch?: string;
   innings: [MatchInningsSummary, MatchInningsSummary];
 }
 
 export const previousMatches: PreviousMatch[] = [
-  {
-    id: "kbm-valliants-2026-12-05",
-    date: "5 Dec 2026",
-    time: "09:55 AM",
-    format: "Club Cricket",
-    overs: "45",
-    venue: "Hanwella",
-    organiser: "Samitha Dulaj",
-    title: "Open Match",
-    toss: "KBM CC opted to bat",
-    scorer: "Samitha Dulaj",
-    matchId: "pmjy1033",
-    result: "Valliants Cricket Club won by 1 wicket",
-    outcome: "Lost",
-    playerOfTheMatch: "Lakshan Hettiarachchi",
-    innings: [
-      {
-        team: "KBM CC",
-        score: "156/10",
-        overs: "27.0",
-        batters: [
-          { name: "Gayan Duminda", figures: "42 (44)" },
-          { name: "Dulanka Pushpakumara", figures: "29 (32)" },
-          { name: "Nipun Madhurasinghe", figures: "25 (17)" },
-        ],
-        bowlers: [
-          { name: "Savinda Sithum", figures: "3-25" },
-          { name: "Madhuranga", figures: "3-28" },
-          { name: "Kapila", figures: "2-28" },
-        ],
-      },
-      {
-        team: "Valliants Cricket Club",
-        score: "159/9",
-        overs: "32.0",
-        batters: [
-          { name: "Lakshan Hettiarachchi", figures: "68 (27)" },
-          { name: "Thewidu Waduge", figures: "31* (69)" },
-          { name: "Amishka Waduge", figures: "18 (12)" },
-        ],
-        bowlers: [
-          { name: "Gayan Sudarshana", figures: "3-45" },
-          { name: "Manoj Eranda", figures: "2-15" },
-          { name: "Saman Kumara", figures: "2-30" },
-        ],
-      },
-    ],
-  },
   {
     id: "royal-11-kbm-2026-11-22",
     date: "22 Nov 2026",
@@ -96,7 +48,7 @@ export const previousMatches: PreviousMatch[] = [
     playerOfTheMatch: "Supun Madhuranga",
     innings: [
       {
-        team: "The Royal 11",
+        team: "Royal 11",
         score: "134/10",
         overs: "38.4",
         batters: [
@@ -139,7 +91,7 @@ export const previousMatches: PreviousMatch[] = [
     outcome: "Abandoned",
     innings: [
       {
-        team: "The Royal 11 Cricket Club",
+        team: "Royal 11",
         score: "172/7",
         overs: "27.0",
         batters: [
@@ -183,7 +135,7 @@ export const previousMatches: PreviousMatch[] = [
     outcome: "Won",
     innings: [
       {
-        team: "Royal XI",
+        team: "Royal 11",
         score: "127/8",
         overs: "16.0",
         batters: [
@@ -247,7 +199,7 @@ export const previousMatches: PreviousMatch[] = [
         ],
       },
       {
-        team: "Royal XI",
+        team: "Royal 11",
         score: "106/4",
         overs: "12.0",
         batters: [
@@ -279,7 +231,7 @@ export const previousMatches: PreviousMatch[] = [
     outcome: "Won",
     innings: [
       {
-        team: "Royal Eleven",
+        team: "Royal 11",
         score: "243/4",
         overs: "20.0",
         batters: [
@@ -372,7 +324,7 @@ export const previousMatches: PreviousMatch[] = [
     outcome: "Won",
     innings: [
       {
-        team: "Royal Eleven",
+        team: "Royal 11",
         score: "197/10",
         overs: "29.1",
         batters: [
