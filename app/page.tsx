@@ -233,10 +233,15 @@ export default function Home() {
           }}
         >
           <Counter value={players.length} label="Total Players" />
-          <Counter value={playedMatchCount} label="Matches Played" />
-          <Counter value={matchesWonCount} label="Matches Won" />
+          {/* <Counter value={playedMatchCount} label="Matches Played" /> */}
+          {/* <Counter value={matchesWonCount} label="Matches Won" />
           <Counter value={matchesLostCount} label="Matches Lost" />
-          <Counter value={matchesDrawnCount} label="Matches Drawn" />
+          <Counter value={matchesDrawnCount} label="Matches Drawn" /> */}
+
+          <Counter value={19} label="Matches Played" />
+          <Counter value={14} label="Matches Won" />
+          <Counter value={4} label="Matches Lost" />
+          <Counter value={1} label="Matches Drawn" />
         </div>
       </section>
 
